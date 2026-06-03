@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GMAT Hub">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="mobile-web-app-capable" content="yes">
+<title>GMAT Hub — Varun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--bg4:#22222f;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --text:#f0f0f5;--text2:#8888a8;--text3:rgba(255,255,255,0.28);
+  --gold:#c9a84c;--gold2:#e8c97a;--gold-bg:rgba(201,168,76,0.08);--gold-b:rgba(201,168,76,0.22);
+  --blue:#4a9eff;--blue-bg:rgba(74,158,255,0.09);
+  --green:#4ade80;--green-bg:rgba(74,222,128,0.09);
+  --amber:#f59e0b;--amber-bg:rgba(245,158,11,0.09);
+  --red:#f87171;--red-bg:rgba(248,113,113,0.09);
+  --r:10px;--r2:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{
+  font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
+  font-size:15px;line-height:1.5;
+  height:100%;display:flex;flex-direction:column;
+  max-width:500px;margin:0 auto;
+  overscroll-behavior:none;
+}
+
+/* HEADER */
+.hdr{padding:env(safe-area-inset-top, 16px) 20px 0;padding-top:max(env(safe-area-inset-top),16px);flex-shrink:0}
+.hdr-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.hdr-name{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;color:var(--text)}
+
+/* NAV */
+.nav{display:flex;border-bottom:0.5px solid var(--border);padding:0 20px;margin-top:14px;flex-shrink:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex:1;min-width:52px;background:none;border:none;color:var(--text3);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;padding:9px 2px;cursor:pointer;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
+.nb.on{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* SCROLL */
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 20px;padding-bottom:max(env(safe-area-inset-bottom,20px),30px);overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{display:none}
+.page{display:none}.page.on{display:block}
+
+/* STAT GRID */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sc{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r2);padding:14px;text-align:center}
+.sv{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--text);line-height:1}
+.sv.g{color:var(--gold2)}
+.sl{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* TARGET CARD */
+.tc{background:var(--gold-bg);border:0.5px solid var(--gold-b);border-radius:var(--r2);padding:14px;margin-bottom:10px}
+.tc-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.score-big{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:var(--gold2);line-height:1}
+.prog{height:3px;background:rgba(255,255,255,0.08);border-radius:2px;margin:8px 0 4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s ease}
+
+/* BADGE */
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;font-family:'Syne',sans-serif;letter-spacing:.3px}
+.bg{background:var(--gold-bg);color:var(--gold2);border:0.5px solid var(--gold-b)}
+.bb{background:var(--blue-bg);color:var(--blue);border:0.5px solid rgba(74,158,255,0.2)}
+.bgr{background:var(--green-bg);color:var(--green);border:0.5px solid rgba(74,222,128,0.2)}
+.ba{background:var(--amber-bg);color:var(--amber);border:0.5px solid rgba(245,158,11,0.2)}
+.br{background:var(--red-bg);color:var(--red);border:0.5px solid rgba(248,113,113,0.2)}
+.bgy{background:var(--bg3);color:var(--text3);border:0.5px solid var(--border2)}
+
+/* CARD */
+.card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px}
+.ctitle{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+
+/* TASKS */
+.task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border);cursor:pointer;user-select:none}
+.task:last-of-type,.task:last-child{border-bottom:none}
+.task:active{opacity:.6}
+.chk{width:20px;height:20px;border-radius:5px;border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;color:var(--green);transition:all .15s}
+.chk.on{background:var(--green-bg);border-color:rgba(74,222,128,0.3)}
+.tt{font-size:13px;color:var(--text);line-height:1.4;flex:1}
+.tt.on{text-decoration:line-through;color:var(--text3)}
+
+/* TIP */
+.tip{background:var(--gold-bg);border:0.5px solid var(--gold-b);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;font-size:12px;color:var(--text2);line-height:1.7}
+.tip-l{font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:4px;font-family:'Syne',sans-serif}
+
+/* SECTION LABEL */
+.slbl{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--text3);margin:14px 0 8px}
+.slbl:first-child{margin-top:0}
+
+/* WEEK CARDS */
+.wc{border:0.5px solid var(--border);border-radius:var(--r2);margin-bottom:8px;overflow:hidden}
+.wch{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--bg3);cursor:pointer;user-select:none}
+.wch:active{opacity:.7}
+.wct{font-size:13px;font-weight:500;font-family:'Syne',sans-serif;color:var(--text)}
+.wcb{background:var(--bg2);max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 14px}
+.wcb.open{max-height:600px;padding:4px 14px 12px}
+
+/* LINKS */
+.lr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--border);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lr:last-child{border-bottom:none}
+.lr:active{opacity:.55}
+.lic{width:38px;height:38px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.lin{flex:1;min-width:0}
+.ln{font-size:13px;font-weight:500;color:var(--text)}
+.ld{font-size:11px;color:var(--text3);margin-top:1px}
+.la{font-size:13px;color:var(--text3)}
+
+/* MOCKS */
+.mr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.mr:last-child{border-bottom:none}
+.mn{width:32px;height:32px;border-radius:50%;background:var(--bg3);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:'Syne',sans-serif;color:var(--text3);flex-shrink:0}
+.si{width:70px;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--r);padding:7px 6px;font-size:13px;color:var(--text);text-align:center;font-family:'Syne',sans-serif;font-weight:700;-moz-appearance:textfield}
+.si::-webkit-outer-spin-button,.si::-webkit-inner-spin-button{-webkit-appearance:none}
+.si:focus{outline:none;border-color:var(--gold)}
+
+/* FORM */
+.fc{width:100%;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--r);padding:11px 13px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;margin-bottom:8px;-webkit-appearance:none;appearance:none}
+.fc:focus{outline:none;border-color:var(--gold)}
+textarea.fc{min-height:72px;resize:vertical}
+.btn-p{width:100%;background:var(--gold);color:#0a0a0f;border:none;border-radius:var(--r);padding:13px;font-size:13px;font-weight:800;font-family:'Syne',sans-serif;letter-spacing:.5px;cursor:pointer;min-height:48px}
+.btn-p:active{opacity:.8}
+.btn-s{width:100%;background:var(--bg3);color:var(--text2);border:0.5px solid var(--border2);border-radius:var(--r);padding:11px;font-size:13px;cursor:pointer;margin-top:8px;font-family:'DM Sans',sans-serif;min-height:44px}
+.btn-s:active{opacity:.7}
+
+/* ERROR CARDS */
+.ec{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:8px}
+.eh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;gap:8px}
+.edel{font-size:18px;color:var(--text3);cursor:pointer;padding:2px;line-height:1}
+.en{font-size:12px;color:var(--text2);line-height:1.6}
+.eq{font-size:12px;font-weight:500;color:var(--text);margin-bottom:4px}
+.edate{font-size:10px;color:var(--text3);margin-top:6px}
+
+/* DATE INPUT */
+input[type=date]{width:100%;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--r);padding:12px 13px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;-webkit-appearance:none;appearance:none}
+input[type=date]:focus{outline:none;border-color:var(--gold)}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.35);cursor:pointer}
+
+/* EMPTY */
+.empty{text-align:center;padding:36px 20px;color:var(--text3);font-size:13px;line-height:1.8}
+
+/* ANIMATIONS */
+@keyframes fu{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.page.on>*{animation:fu .22s ease both}
+
+/* CHART */
+canvas{touch-action:none}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-label">GMAT Prep Hub</div>
+  <div class="hdr-name" id="greet">Good morning, Varun</div>
+</div>
+
+<nav class="nav">
+  <button class="nb on" onclick="go(0)">Home</button>
+  <button class="nb" onclick="go(1)">Plan</button>
+  <button class="nb" onclick="go(2)">Links</button>
+  <button class="nb" onclick="go(3)">Mocks</button>
+  <button class="nb" onclick="go(4)">Errors</button>
+</nav>
+
+<div class="scroll">
+
+<!-- HOME -->
+<div class="page on" id="p0">
+  <div class="sg" style="margin-top:4px">
+    <div class="sc"><div class="sv g" id="dl">—</div><div class="sl">Days to exam</div></div>
+    <div class="sc"><div class="sv" id="bs">—</div><div class="sl">Best mock</div></div>
+    <div class="sc"><div class="sv" id="tp">0%</div><div class="sl">Today done</div></div>
+    <div class="sc"><div class="sv" id="ech">0</div><div class="sl">Errors logged</div></div>
+  </div>
+
+  <div class="tc">
+    <div class="tc-row"><span style="font-size:13px;color:var(--text2)">Progress to 685</span><span class="badge bg">Focus Edition</span></div>
+    <div style="display:flex;align-items:baseline;gap:6px">
+      <span class="score-big" id="ls">—</span>
+      <span style="font-size:13px;color:var(--text3)">/ 685 target</span>
+    </div>
+    <div class="prog"><div class="prog-fill" id="sp" style="width:0%"></div></div>
+    <div style="font-size:11px;color:var(--text3)">Latest mock vs target</div>
+  </div>
+
+  <div class="card"><div class="ctitle">Exam date</div><input type="date" id="ed" onchange="sd()"></div>
+
+  <div class="card">
+    <div class="ctitle">Today's checklist</div>
+    <div class="task" onclick="td(0)"><div class="chk" id="c0">✓</div><div class="tt" id="ct0">Read 1 Economist article</div></div>
+    <div class="task" onclick="td(1)"><div class="chk" id="c1">✓</div><div class="tt" id="ct1">Study block 1 — 60 minutes</div></div>
+    <div class="task" onclick="td(2)"><div class="chk" id="c2">✓</div><div class="tt" id="ct2">Study block 2 — 60 minutes</div></div>
+    <div class="task" onclick="td(3)"><div class="chk" id="c3">✓</div><div class="tt" id="ct3">Log errors from today</div></div>
+    <div class="task" onclick="td(4)"><div class="chk" id="c4">✓</div><div class="tt" id="ct4">Review yesterday's mistakes</div></div>
+    <button class="btn-s" onclick="rd()">Reset for tomorrow</button>
+  </div>
+
+  <div class="tip"><div class="tip-l">Today's tip</div><span id="tip">Accuracy before speed. Never time yourself in weeks 1–3. Understand every question fully first — speed comes naturally after.</span></div>
+</div>
+
+<!-- PLAN -->
+<div class="page" id="p1">
+  <div class="slbl">4-month plan — June to September 2026</div>
+  <div class="wc">
+    <div class="wch" onclick="tw(this)"><span class="wct">Month 1 — June</span><span class="badge bb">Foundations</span></div>
+    <div class="wcb open">
+      <div class="task" onclick="twk('w1a')"><div class="chk" id="w1a">✓</div><div class="tt" id="w1at">Week 1 — mba.com diagnostic mock (no prep first)</div></div>
+      <div class="task" onclick="twk('w1b')"><div class="chk" id="w1b">✓</div><div class="tt" id="w1bt">Week 1 — GMAT Ninja YouTube from Episode 1</div></div>
+      <div class="task" onclick="twk('w1c')"><div class="chk" id="w1c">✓</div><div class="tt" id="w1ct">Week 2 — Quant basics: %, ratios, algebra</div></div>
+      <div class="task" onclick="twk('w1d')"><div class="chk" id="w1d">✓</div><div class="tt" id="w1dt">Week 3 — Critical Reasoning: all 4 question types</div></div>
+      <div class="task" onclick="twk('w1e')"><div class="chk" id="w1e">✓</div><div class="tt" id="w1et">Week 4 — Data Insights: tables + graphics intro</div></div>
+      <div class="task" onclick="twk('w1f')"><div class="chk" id="w1f">✓</div><div class="tt" id="w1ft">Buy Manhattan Prep All the GMAT 8th Ed</div></div>
+    </div>
+  </div>
+  <div class="wc">
+    <div class="wch" onclick="tw(this)"><span class="wct">Month 2 — July</span><span class="badge ba">Mastery</span></div>
+    <div class="wcb">
+      <div class="task" onclick="twk('w2a')"><div class="chk" id="w2a">✓</div><div class="tt" id="w2at">Week 5 — Buy OG 2026-27 bundle, Quant advanced</div></div>
+      <div class="task" onclick="twk('w2b')"><div class="chk" id="w2b">✓</div><div class="tt" id="w2bt">Week 6 — Reading Comprehension: 3 passages daily</div></div>
+      <div class="task" onclick="twk('w2c')"><div class="chk" id="w2c">✓</div><div class="tt" id="w2ct">Week 7 — DI deep: multi-source + two-part analysis</div></div>
+      <div class="task" onclick="twk('w2d')"><div class="chk" id="w2d">✓</div><div class="tt" id="w2dt">Week 8 — Mock #2 full timed + 2hr deep review</div></div>
+    </div>
+  </div>
+  <div class="wc">
+    <div class="wch" onclick="tw(this)"><span class="wct">Month 3 — August</span><span class="badge bgr">Speed + Mocks</span></div>
+    <div class="wcb">
+      <div class="task" onclick="twk('w3a')"><div class="chk" id="w3a">✓</div><div class="tt" id="w3at">Week 9 — Timed drills all 3 sections</div></div>
+      <div class="task" onclick="twk('w3b')"><div class="chk" id="w3b">✓</div><div class="tt" id="w3bt">Week 10 — Mock #3 and #4, lock best section order</div></div>
+      <div class="task" onclick="twk('w3c')"><div class="chk" id="w3c">✓</div><div class="tt" id="w3ct">Week 11 — Attack weakest section only, 40 Qs/day</div></div>
+      <div class="task" onclick="twk('w3d')"><div class="chk" id="w3d">✓</div><div class="tt" id="w3dt">Week 12 — Mock #5 and #6, target 655-675 range</div></div>
+    </div>
+  </div>
+  <div class="wc">
+    <div class="wch" onclick="tw(this)"><span class="wct">Month 4 — September</span><span class="badge br">Final Push</span></div>
+    <div class="wcb">
+      <div class="task" onclick="twk('w4a')"><div class="chk" id="w4a">✓</div><div class="tt" id="w4at">Week 13 — Mock #7 and #8, real exam conditions</div></div>
+      <div class="task" onclick="twk('w4b')"><div class="chk" id="w4b">✓</div><div class="tt" id="w4bt">Week 14 — Full error log audit, fix top 3 patterns</div></div>
+      <div class="task" onclick="twk('w4c')"><div class="chk" id="w4c">✓</div><div class="tt" id="w4ct">Week 15 — Mock #9, target 680-690+</div></div>
+      <div class="task" onclick="twk('w4d')"><div class="chk" id="w4d">✓</div><div class="tt" id="w4dt">Week 16 — Light review only, sleep well, EXAM</div></div>
+    </div>
+  </div>
+
+  <div class="slbl">WU Vienna milestones</div>
+  <div class="card">
+    <div class="task" onclick="twk('wu1')"><div class="chk" id="wu1">✓</div><div class="tt" id="wu1t">Email WU admissions — confirm your eligibility</div></div>
+    <div class="task" onclick="twk('wu2')"><div class="chk" id="wu2">✓</div><div class="tt" id="wu2t">Request 2 recommendation letters NOW</div></div>
+    <div class="task" onclick="twk('wu3')"><div class="chk" id="wu3">✓</div><div class="tt" id="wu3t">Medium of instruction cert — Panjab University</div></div>
+    <div class="task" onclick="twk('wu4')"><div class="chk" id="wu4">✓</div><div class="tt" id="wu4t">Company letter from grandfather's firm</div></div>
+    <div class="task" onclick="twk('wu5')"><div class="chk" id="wu5">✓</div><div class="tt" id="wu5t">Draft Statement of Purpose</div></div>
+    <div class="task" onclick="twk('wu6')"><div class="chk" id="wu6">✓</div><div class="tt" id="wu6t">Submit WU application — Priority Deadline 1</div></div>
+  </div>
+</div>
+
+<!-- LINKS -->
+<div class="page" id="p2">
+  <div class="slbl">Free — start here</div>
+  <div class="card" style="padding:10px 16px">
+    <a class="lr" href="https://www.youtube.com/c/GMATNinjaTutoring" target="_blank" rel="noopener">
+      <div class="lic" style="background:rgba(255,0,0,0.09)">▶</div>
+      <div class="lin"><div class="ln">GMAT Ninja YouTube</div><div class="ld">45hrs complete course · your main teacher weeks 1–16</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://www.youtube.com/@GMATprepNow" target="_blank" rel="noopener">
+      <div class="lic" style="background:rgba(255,0,0,0.09)">▶</div>
+      <div class="lin"><div class="ln">GMAT Prep Now YouTube</div><div class="ld">Quant basics from scratch · use weeks 1–4</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://www.mba.com/exams/gmat-focus-edition" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--blue-bg)">🎯</div>
+      <div class="lin"><div class="ln">mba.com — Official free mocks</div><div class="ld">2 free tests · week 1 diagnostic + week 15 only</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://gmatclub.com/forum/gmat-math-book-in-downloadable-pdf-format-130609.html" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--green-bg)">📄</div>
+      <div class="lin"><div class="ln">GMAT Club — Math PDF</div><div class="ld">Free download · read alongside YouTube week 1</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://gmatclub.com/forum/gmat-quantitative-tests-91847.html" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--green-bg)">📋</div>
+      <div class="lin"><div class="ln">GMAT Club — Question bank</div><div class="ld">Tagged by difficulty · use weeks 5–16 daily</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://www.economist.com" target="_blank" rel="noopener">
+      <div class="lic" style="background:rgba(255,255,255,0.04)">📰</div>
+      <div class="lin"><div class="ln">The Economist</div><div class="ld">1 article every morning · best free verbal habit</div></div><span class="la">↗</span></a>
+  </div>
+
+  <div class="slbl">Books — buy these</div>
+  <div class="card" style="padding:10px 16px">
+    <a class="lr" href="https://www.amazon.in/s?k=GMAT+Official+Guide+Bundle+2026+2027" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--amber-bg)">📚</div>
+      <div class="lin"><div class="ln">OG Bundle 2026-27 — Amazon India</div><div class="ld">4 books · 1800+ real questions · buy in week 3</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://www.amazon.in/All-GMAT-Manhattan-Prep/dp/1506293522" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--amber-bg)">📚</div>
+      <div class="lin"><div class="ln">Manhattan All the GMAT 8th Ed</div><div class="ld">Strategy bible · buy in week 2</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://www.amazon.in/s?k=Manhattan+GMAT+Foundations+of+Math" target="_blank" rel="noopener">
+      <div class="lic" style="background:rgba(255,255,255,0.04)">📚</div>
+      <div class="lin"><div class="ln">Manhattan Foundations of Math</div><div class="ld">Only if week 1 maths feels too weak</div></div><span class="la">↗</span></a>
+  </div>
+
+  <div class="slbl">Paid courses — if needed</div>
+  <div class="card" style="padding:10px 16px">
+    <a class="lr" href="https://e-gmat.com" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--blue-bg)">🎓</div>
+      <div class="lin"><div class="ln">e-GMAT</div><div class="ld">Best for Verbal + Data Insights · built for Indians · ~₹10k</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://www.targettestprep.com" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--blue-bg)">🎓</div>
+      <div class="lin"><div class="ln">Target Test Prep (TTP)</div><div class="ld">Best for Quant · $1 five-day trial available</div></div><span class="la">↗</span></a>
+  </div>
+
+  <div class="slbl">WU Vienna — apply</div>
+  <div class="card" style="padding:10px 16px">
+    <a class="lr" href="https://www.wu.ac.at/en/programs/masters-programs/strategy-innovation-and-management-control/overview/application-admission" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--green-bg)">🏛</div>
+      <div class="lin"><div class="ln">WU — SIMC Application page</div><div class="ld">First choice program · official admission page</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://www.wu.ac.at/en/programs/masters-programs/entrepreneurship-innovation/overview/application-admission" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--green-bg)">🏛</div>
+      <div class="lin"><div class="ln">WU — Entrepreneurship & Innovation</div><div class="ld">Most realistic program · second choice</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://www.wu.ac.at/en/programs/application-and-admission/masters-programs/application" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--green-bg)">🏛</div>
+      <div class="lin"><div class="ln">WU — Main application portal</div><div class="ld">Online tool · submit all documents here</div></div><span class="la">↗</span></a>
+    <a class="lr" href="https://www.mba.com/register" target="_blank" rel="noopener">
+      <div class="lic" style="background:var(--gold-bg)">📅</div>
+      <div class="lin"><div class="ln">Book GMAT exam slot — DO THIS NOW</div><div class="ld">mba.com · target mid-September 2026</div></div><span class="la">↗</span></a>
+    <a class="lr" href="mailto:master.application@wu.ac.at">
+      <div class="lic" style="background:var(--gold-bg)">✉️</div>
+      <div class="lin"><div class="ln">WU Admissions — email directly</div><div class="ld">master.application@wu.ac.at · ask about your eligibility</div></div><span class="la">↗</span></a>
+  </div>
+</div>
+
+<!-- MOCKS -->
+<div class="page" id="p3">
+  <div class="slbl">Mock score tracker</div>
+  <div class="card" style="padding:10px 16px" id="ml"></div>
+  <div class="card">
+    <div class="ctitle">Score trend</div>
+    <canvas id="cht" height="150"></canvas>
+    <div style="display:flex;gap:14px;margin-top:10px">
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)"><div style="width:18px;height:2px;background:var(--gold)"></div>Your score</div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)"><div style="width:18px;height:2px;background:var(--green);opacity:.5"></div>685 target</div>
+    </div>
+  </div>
+  <div class="tip"><div class="tip-l">Exam day tactic</div>Recommended section order: Data Insights → Verbal → Quant. First 5 questions — go 30 seconds slower. Bookmark hard questions and return. You see your score before sending to schools.</div>
+</div>
+
+<!-- ERRORS -->
+<div class="page" id="p4">
+  <div class="slbl">Log a new error</div>
+  <div class="card">
+    <select class="fc" id="es"><option value="">Section</option><option>Quantitative</option><option>Verbal</option><option>Data Insights</option></select>
+    <select class="fc" id="et"><option value="">Error type</option><option>Concept gap</option><option>Careless mistake</option><option>Time pressure</option><option>Misread question</option><option>Wrong strategy</option></select>
+    <input class="fc" id="eq" placeholder="Topic or question number" type="text">
+    <textarea class="fc" id="en" placeholder="Why I got it wrong + correct approach to remember"></textarea>
+    <button class="btn-p" onclick="ae()">Add to error log</button>
+  </div>
+  <div class="slbl">Error log — <span id="et2">0</span> entries</div>
+  <div id="el"></div>
+  <div class="empty" id="ee">📝<br>Start logging from day one.<br>This is the single most important habit for 685+.<br>Every wrong answer deserves a note.</div>
+</div>
+
+</div><!-- end scroll -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+const TIPS=[
+  'Accuracy before speed. Never time yourself in weeks 1–3. Understand every question fully first.',
+  'Review every wrong answer — not just what, but WHY you got it wrong. That is the whole game.',
+  'First 5 questions each section set your score ceiling. Go slow and accurate on these.',
+  'Data Insights is where most Indian students lose points. Do not underestimate it.',
+  'Read 1 Economist article every morning — best free verbal prep that does not feel like studying.',
+  'Sleep 8 hours. Your brain consolidates learning during sleep — do not rob it.',
+  'Review error log every week. Find patterns — not just individual mistakes.',
+  'Bookmark hard questions on exam day and return — never waste 4 minutes on one.',
+  'Careless errors cost you 20-30 points. Slow down 15 extra seconds per question.',
+  'Mock exam means real conditions. Same time of day, no phone, official breaks only.',
+  'Your 685+ GMAT directly compensates for 60% marks. That is your primary lever.',
+  'Your steel trade background is your WU video interview edge. Own it.',
+];
+
+let S={daily:[false,false,false,false,false],weeks:{},mocks:Array.from({length:9},(_,i)=>({n:i+1,s:''})),errors:[],examDate:''};
+
+function load(){try{const d=localStorage.getItem('gh_v4');if(d)S={...S,...JSON.parse(d)};}catch(e){}}
+function save(){try{localStorage.setItem('gh_v4',JSON.stringify(S));}catch(e){}}
+
+function go(i){
+  document.querySelectorAll('.nb').forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.querySelectorAll('.page').forEach((p,j)=>p.classList.toggle('on',j===i));
+  if(i===3){rm();setTimeout(rc,80);}
+  if(i===4)re();
+}
+
+function sg(){
+  const h=new Date().getHours();
+  const g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  const el=document.getElementById('greet');
+  if(el)el.textContent=g+', Varun';
+}
+
+function st(){
+  const el=document.getElementById('tip');
+  if(el)el.textContent=TIPS[new Date().getDate()%TIPS.length];
+}
+
+function td(i){S.daily[i]=!S.daily[i];save();rd2();}
+function rd(){S.daily=[false,false,false,false,false];save();rd2();}
+function rd2(){
+  S.daily.forEach((v,i)=>{
+    const c=document.getElementById('c'+i),t=document.getElementById('ct'+i);
+    if(c)c.classList.toggle('on',v);
+    if(t)t.classList.toggle('on',v);
+  });
+  const pct=Math.round(S.daily.filter(Boolean).length/S.daily.length*100);
+  const el=document.getElementById('tp');
+  if(el)el.textContent=pct+'%';
+}
+
+function tw(el){el.nextElementSibling.classList.toggle('open');}
+
+function twk(id){S.weeks[id]=!S.weeks[id];save();rwk();}
+function rwk(){
+  Object.keys(S.weeks).forEach(id=>{
+    const c=document.getElementById(id),t=document.getElementById(id+'t');
+    if(c)c.classList.toggle('on',S.weeks[id]);
+    if(t)t.classList.toggle('on',S.weeks[id]);
+  });
+}
+
+function rm(){
+  const list=document.getElementById('ml');
+  if(!list)return;
+  const lbs=['Diagnostic','Mock','Mock','Mock','Mock','Mock','Mock','Mock','Final check'];
+  list.innerHTML=S.mocks.map((m,i)=>`
+    <div class="mr">
+      <div class="mn">${m.n}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;font-weight:500;color:var(--text)">${lbs[i]}${i>0&&i<8?' '+m.n:''}</div>
+        <div style="font-size:10px;color:var(--text3)">${i===0?'Week 1 — no prep first':i===8?'Week 15 — final check':'Week '+(i*2+1)}</div>
+      </div>
+      <input class="si" type="number" inputmode="numeric" min="205" max="805" step="5" placeholder="—" value="${m.s}" onchange="um(${i},this.value)" aria-label="Mock ${m.n} score">
+      <span class="badge ${m.s>=685?'bgr':m.s>=655?'ba':m.s?'br':'bgy'}" style="min-width:40px;text-align:center">${m.s||'—'}</span>
+    </div>
+  `).join('');
+  us();
+}
+
+function um(i,v){S.mocks[i].s=v;save();us();rc();}
+
+function us(){
+  const scores=S.mocks.filter(m=>m.s).map(m=>parseInt(m.s));
+  const best=scores.length?Math.max(...scores):null;
+  const lat=S.mocks.filter(m=>m.s).pop();
+  const ls=lat?parseInt(lat.s):null;
+  const bel=document.getElementById('bs'),lel=document.getElementById('ls'),sp=document.getElementById('sp'),ec=document.getElementById('ech');
+  if(bel)bel.textContent=best||'—';
+  if(lel)lel.textContent=ls||'—';
+  if(sp)sp.style.width=ls?Math.min(100,Math.round(ls/685*100))+'%':'0%';
+  if(ec)ec.textContent=S.errors.length;
+}
+
+let chart;
+function rc(){
+  const ctx=document.getElementById('cht');
+  if(!ctx)return;
+  const filled=S.mocks.filter(m=>m.s);
+  const labels=filled.length?filled.map(m=>'M'+m.n):['M1','M5','M9'];
+  const data=filled.length?filled.map(m=>parseInt(m.s)):[];
+  const target=labels.map(()=>685);
+  if(chart){chart.destroy();chart=null;}
+  chart=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels,
+      datasets:[
+        {label:'Score',data,borderColor:'#c9a84c',backgroundColor:'rgba(201,168,76,0.08)',tension:.35,fill:true,pointRadius:5,pointBackgroundColor:'#c9a84c',pointBorderWidth:0,borderWidth:2},
+        {label:'Target',data:data.length?target:target.slice(0,3),borderColor:'rgba(74,222,128,0.45)',borderDash:[5,4],pointRadius:0,fill:false,borderWidth:1.5}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(10,10,20,0.95)',titleColor:'#f0f0f5',bodyColor:'rgba(255,255,255,0.5)',borderColor:'rgba(201,168,76,0.25)',borderWidth:1,padding:10}},
+      scales:{
+        y:{min:400,max:805,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(255,255,255,0.3)',font:{size:10},stepSize:100}},
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(255,255,255,0.3)',font:{size:10}}}
+      }
+    }
+  });
+}
+
+const SC={Quantitative:'bb',Verbal:'bgr','Data Insights':'ba'};
+const TC={'Concept gap':'br','Careless mistake':'ba','Time pressure':'ba','Misread question':'bb','Wrong strategy':'br'};
+
+function ae(){
+  const sec=document.getElementById('es').value;
+  const type=document.getElementById('et').value;
+  const q=document.getElementById('eq').value.trim();
+  const note=document.getElementById('en').value.trim();
+  if(!sec||!type||!note){alert('Please fill in section, type and your notes.');return;}
+  S.errors.unshift({sec,type,q,note,date:new Date().toLocaleDateString('en-IN')});
+  ['es','et','eq','en'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  save();re();us();
+}
+
+function de(i){S.errors.splice(i,1);save();re();us();}
+
+function re(){
+  const list=document.getElementById('el'),empty=document.getElementById('ee'),tot=document.getElementById('et2');
+  if(tot)tot.textContent=S.errors.length;
+  if(empty)empty.style.display=S.errors.length?'none':'block';
+  if(!list)return;
+  list.innerHTML=S.errors.map((e,i)=>`
+    <div class="ec">
+      <div class="eh">
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span class="badge ${SC[e.sec]||'bgy'}">${e.sec}</span>
+          <span class="badge ${TC[e.type]||'bgy'}">${e.type}</span>
+        </div>
+        <span class="edel" onclick="de(${i})">×</span>
+      </div>
+      ${e.q?`<div class="eq">${e.q}</div>`:''}
+      <div class="en">${e.note}</div>
+      <div class="edate">${e.date}</div>
+    </div>
+  `).join('');
+}
+
+function sd(){S.examDate=document.getElementById('ed').value;save();ud();}
+function ud(){
+  const el=document.getElementById('dl');
+  if(!el)return;
+  const t=S.examDate?new Date(S.examDate):new Date('2026-09-15');
+  el.textContent=Math.max(0,Math.ceil((t-new Date())/86400000));
+}
+
+load();sg();st();rd2();rwk();us();ud();
+if(S.examDate){const el=document.getElementById('ed');if(el)el.value=S.examDate;}
+</script>
+</body>
+</html>
